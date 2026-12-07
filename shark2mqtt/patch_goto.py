@@ -1,8 +1,10 @@
 """Build-time patch: retry the Auth0 page load when Chromium reports ERR_NETWORK_CHANGED.
 
-Upstream shark2mqtt 1.5.5 aborts the whole login if the first page load hits a
-transient container network change. Fails the image build if the expected
-upstream line is not found, so an upstream change cannot silently skip it.
+Upstream shark2mqtt (checked 1.5.5 through 1.11.0) fails the whole login if the
+first page load hits a transient container network change; since 1.7.1 each
+such attempt also uses one of its three daily browser logins.
+Fails the image build if the expected upstream line is not found, so an
+upstream change cannot silently skip it.
 """
 import sys
 from pathlib import Path
